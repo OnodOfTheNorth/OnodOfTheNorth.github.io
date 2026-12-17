@@ -141,8 +141,35 @@ body { display:flex; height:100%; font-family:'Segoe UI',Arial,sans-serif; backg
 .mine-launch .ml-text { display:flex; flex-direction:column; gap:1px; min-width:0; }
 .mine-launch .ml-title { font-size:12px; font-weight:700; letter-spacing:.3px; }
 .mine-launch .ml-sub { font-size:10px; color:#c9a874; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-body.mine-on .mine-launch, body.mine-on .panel-group, body.mine-on #legend-scroll { display:none; }
-body.mine-on .info-default, body.mine-on #info-content, body.mine-on #info-species { display:none !important; }
+.mine-launch .ml-text { flex:1; }
+.mine-launch .ml-go { font-size:20px; line-height:1; color:#c9a874; flex-shrink:0; transition:transform .15s; }
+.mine-launch:hover .ml-go { transform:translateX(2px); color:#ffd59a; }
+body.mine-on .mine-launch, body.mine-on .panel-group, body.mine-on #legend-scroll,
+body.mines-on .mine-launch, body.mines-on .panel-group, body.mines-on #legend-scroll { display:none; }
+body.mine-on .info-default, body.mine-on #info-content, body.mine-on #info-species,
+body.mines-on .info-default, body.mines-on #info-content, body.mines-on #info-species { display:none !important; }
+
+/* mine site directory */
+#mine-dir { display:none; flex:1; min-height:0; flex-direction:column; color:#e0e0e0; }
+body.mines-on #mine-dir { display:flex; }
+.md-top { padding:0 14px 4px; flex-shrink:0; }
+.md-top .mp-name { margin-bottom:10px; }
+.md-count { display:inline-block; font-size:10.5px; font-weight:700; color:#2a1c06; background:#ffb347; border-radius:9px;
+  padding:1px 7px; margin-left:4px; vertical-align:2px; }
+.md-list { flex:1; min-height:0; overflow-y:auto; padding:0 8px 10px; }
+.md-list::-webkit-scrollbar { width:8px; }
+.md-list::-webkit-scrollbar-thumb { background:#0f3460; border-radius:4px; }
+.md-group { display:flex; justify-content:space-between; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.6px;
+  color:#5f7da3; padding:10px 7px 4px; border-bottom:1px solid #12294a; margin-bottom:3px; }
+.md-row { display:flex; align-items:center; gap:9px; padding:7px; border-radius:6px; cursor:pointer; outline:none; }
+.md-row:hover, .md-row.hl, .md-row:focus-visible { background:#0f3460; }
+.md-row:focus-visible { box-shadow:inset 0 0 0 1px #2f6db0; }
+.md-ic { width:22px; height:22px; border-radius:50%; background:#ffb347; color:#2a1c06; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-size:11px; }
+.md-names { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.md-name { font-size:12.5px; font-weight:600; color:#ffe2b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.md-sub { font-size:10.5px; color:#7d93b0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.md-area { font-size:10.5px; color:#7eb3ff; white-space:nowrap; font-variant-numeric:tabular-nums; flex-shrink:0; }
 
 #mine-panel { display:none; flex:1; min-height:0; flex-direction:column; color:#e0e0e0; }
 body.mine-on #mine-panel { display:flex; }
@@ -245,7 +272,14 @@ body.mine-on #mine-panel { display:flex; }
 .mine-pin div { width:26px; height:26px; border-radius:50%; background:#ffb347; border:2px solid #2a1c06; color:#2a1c06;
   display:flex; align-items:center; justify-content:center; font-size:13px; box-shadow:0 0 0 3px rgba(255,179,71,.35), 0 2px 8px rgba(0,0,0,.6);
   cursor:pointer; transition:transform .15s; }
-.mine-pin div:hover { transform:scale(1.15); }
+.mine-pin div:hover, .mine-pin.hl div { transform:scale(1.15); }
+.mine-pin.hl div { box-shadow:0 0 0 5px rgba(255,226,184,.6), 0 2px 10px rgba(0,0,0,.7); }
+.mine-cluster div { width:36px; height:36px; flex-direction:column; line-height:1; gap:1px;
+  box-shadow:0 0 0 5px rgba(255,179,71,.28), 0 0 0 10px rgba(255,179,71,.12), 0 2px 8px rgba(0,0,0,.6); }
+.mine-cluster div span { font-size:10px; }
+.mine-cluster div b { font-size:12px; font-weight:800; }
+.mine-pin-other div { opacity:.9; box-shadow:0 0 0 2px rgba(255,179,71,.3), 0 2px 6px rgba(0,0,0,.6); }
+.pin-sub { color:#8aa3c4; font-size:10.5px; }
 .mine-zlabel { background:none; border:none; }
 .mine-zlabel span { display:inline-block; transform:translate(-50%,-120%); white-space:nowrap; font-size:11px; font-weight:700;
   color:#fff; text-shadow:0 0 3px #000, 0 0 6px #000; letter-spacing:.3px; }
@@ -310,9 +344,10 @@ body.wiki-navigating, body.wiki-navigating * { cursor:progress !important; }
         <div id="sp-suggest" class="suggest hidden"></div>
       </div>
     </div>
-    <button id="mine-launch" class="mine-launch" type="button" title="Explore a mine footprint and the species it may hold">
+    <button id="mine-launch" class="mine-launch" type="button" title="Browse the mine sites and explore their footprints and the species they may hold">
       <span class="ml-icon">&#9935;</span>
-      <span class="ml-text"><span class="ml-title">Mine Exploration</span><span class="ml-sub" id="ml-sub">Stibnite Gold Project &middot; footprint &amp; buffers</span></span>
+      <span class="ml-text"><span class="ml-title">Mine Exploration</span><span class="ml-sub" id="ml-sub">Mine sites &middot; footprints &amp; buffers</span></span>
+      <span class="ml-go">&rsaquo;</span>
     </button>
     <div class="panel-group">
       <div class="legend-toggle" id="toggle-l1" data-target="l1" data-level="l1">
@@ -338,9 +373,18 @@ body.wiki-navigating, body.wiki-navigating * { cursor:progress !important; }
     <div class="legend-wrap hidden" id="wrap-l2"><div class="legend-body" id="legend-l2"></div></div>
     <div class="legend-wrap hidden" id="wrap-l3"><div class="legend-body" id="legend-l3"></div></div>
   </div>
+  <div id="mine-dir">
+    <div class="md-top">
+      <button class="mp-back" id="md-back" type="button">&larr; Back to ecoregion map</button>
+      <div class="mp-eyebrow">Mine Exploration</div>
+      <div class="mp-name">Mine sites <span class="md-count" id="md-count"></span></div>
+      <input class="mp-q" id="md-q" type="text" placeholder="Filter by name, operator, place, ecoregion&hellip;" autocomplete="off" spellcheck="false" />
+    </div>
+    <div class="md-list" id="md-list"></div>
+  </div>
   <div id="mine-panel">
     <div class="mp-top">
-      <button class="mp-back" id="mp-back" type="button">&larr; Back to ecoregion map</button>
+      <button class="mp-back" id="mp-back" type="button">&larr; All mine sites</button>
       <div class="mp-eyebrow">Mine Exploration</div>
       <div class="mp-name" id="mp-name"></div>
       <div class="mp-sub" id="mp-sub"></div>
@@ -392,6 +436,14 @@ body.wiki-navigating, body.wiki-navigating * { cursor:progress !important; }
         <div class="meta-row"><span class="meta-label">Countries</span><span class="meta-value" id="info-countries"></span></div>
         <div class="meta-row"><span class="meta-label">Climate</span><span class="meta-value" id="info-climate"></span></div>
       </div>
+    </div>
+    <div id="info-mines" class="mine-info">
+      <div class="info-main">
+        <div class="code-badge">Mine Exploration</div>
+        <h2 id="mx-title">Mine sites</h2>
+        <p id="mx-desc"></p>
+      </div>
+      <div class="info-meta" id="mx-meta"></div>
     </div>
     <div id="info-mine" class="mine-info">
       <div class="info-main">
@@ -467,6 +519,8 @@ const L2_INFO = L2_INFOJSON,    L2_GEO = L2_GEOJSON;
 const L3_INFO = L3_INFOJSON,    L3_GEO = L3_GEOJSON;
 
 const map = L.map('map', { doubleClickZoom:false }).setView([45,-96],3);
+// the info panel below the map changes height (mine mode, wiki layout), so keep leaflet's idea of the map size current
+if(window.ResizeObserver) new ResizeObserver(()=>map.invalidateSize({pan:false})).observe(map.getContainer());
 // basemap: Esri Dark Gray Canvas + labels (no API key needed; CARTO basemaps now require one)
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{
   attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &amp; the GIS user community',
@@ -584,7 +638,7 @@ function buildGrey(specs){
 function allL1CodesExcept(x){ return L1_GEO.features.map(f=>f.properties.code).filter(c=>c!==x); }
 
 function showLevel1(){
-  if(state.mode==='mine' && window.exitMine) exitMine();
+  if((state.mode==='mine'||state.mode==='mines') && window.exitMine) exitMine();
   clearSelectedStyle();
   clearCurrentGroup(); clearGrey();
   if(!map.hasLayer(l1FeatureGroup)) l1FeatureGroup.addTo(map);
@@ -593,7 +647,7 @@ function showLevel1(){
   afterViewChange('l1');
 }
 function showL2ChildrenOf(l1){
-  if(state.mode==='mine' && window.exitMine) exitMine();
+  if((state.mode==='mine'||state.mode==='mines') && window.exitMine) exitMine();
   clearSelectedStyle();
   clearCurrentGroup(); clearGrey();
   if(map.hasLayer(l1FeatureGroup)) map.removeLayer(l1FeatureGroup);
@@ -608,7 +662,7 @@ function showL2ChildrenOf(l1){
   afterViewChange('l2');
 }
 function showL3ChildrenOf(l2){
-  if(state.mode==='mine' && window.exitMine) exitMine();
+  if((state.mode==='mine'||state.mode==='mines') && window.exitMine) exitMine();
   clearSelectedStyle();
   clearCurrentGroup(); clearGrey();
   if(map.hasLayer(l1FeatureGroup)) map.removeLayer(l1FeatureGroup);
@@ -630,7 +684,7 @@ function fitTo(bounds){ if(bounds && bounds.isValid()) map.fitBounds(bounds,{pad
 
 // ---------- select (single click, map or panel) ----------
 function select(level,code){
-  if(state.mode==='mine' && window.exitMine) exitMine();
+  if((state.mode==='mine'||state.mode==='mines') && window.exitMine) exitMine();
   clearSpecies();
   if(!isVisible(level,code)){
     if(level==='l1') showLevel1();
@@ -648,7 +702,7 @@ function select(level,code){
 
 // ---------- drill (double click, map or panel) ----------
 function drillInto(level,code){
-  if(state.mode==='mine' && window.exitMine) exitMine();
+  if((state.mode==='mine'||state.mode==='mines') && window.exitMine) exitMine();
   clearSpecies();
   if(level==='l1'){ showL2ChildrenOf(code); }
   else if(level==='l2'){
@@ -689,7 +743,7 @@ function crumb(label,fn,isStatic){
 function sep(){ const s=document.createElement('span'); s.className='sep'; s.textContent='›'; return s; }
 function updateBreadcrumb(){
   const bc=document.getElementById('breadcrumb');
-  if(state.mode==='mine' && window.mineBreadcrumb){ mineBreadcrumb(); return; }
+  if((state.mode==='mine'||state.mode==='mines') && window.mineBreadcrumb){ mineBreadcrumb(); return; }
   if(state.mode==='l1' || state.mode==='species'){ bc.classList.add('hidden'); bc.innerHTML=''; return; }
   bc.classList.remove('hidden'); bc.innerHTML='';
   bc.appendChild(crumb('All Regions', showLevel1, false));
@@ -849,7 +903,7 @@ function clearSpecies(){
 }
 
 function showSpecies(idx){
-  if(state.mode==='mine' && window.exitMine) exitMine();
+  if((state.mode==='mine'||state.mode==='mines') && window.exitMine) exitMine();
   const sp=speciesData.sp[idx];
   // show ONLY the Level 3 ecoregions where this species occurs (its range)
   clearSelectedStyle();
@@ -1157,7 +1211,7 @@ function sortRows(rows){
 }
 
 // ---------- map layers ----------
-let darkBase=[], zoneLayers={}, zoneLabels=null, planLayer=null, ptsLayer=null, ctl=null, pins=[], ptsRenderer=null;
+let darkBase=[], zoneLayers={}, zoneLabels=null, planLayer=null, ptsLayer=null, ctl=null, ptsRenderer=null;
 const BASEMAPS={
   imagery:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     {maxZoom:19, attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics &amp; the GIS User Community'}),
@@ -1266,22 +1320,121 @@ function buildControl(){
   ctl.getContainer().querySelectorAll('.mc-base button').forEach(x=>x.classList.toggle('active',x.dataset.b===M.basemap));
 }
 
-// ---------- overview pin (shown outside mine mode) ----------
-// [wiki] one pin per site; clicking goes through mineClick() so the wiki can navigate
+// ---------- site pins ----------
+// [wiki] clicking a site goes through mineClick() so the wiki can navigate
 function mineClick(site, ev){
   if(window.PanEcoWiki && window.PanEcoWiki.openMine(site.id, ev)) return;
   enterMine(site.id);
 }
-function addPin(){
-  if(pins.length) return;
-  MINE_SITES.forEach(site=>{
-    const pin=L.marker(site.center,{keyboard:false,riseOnHover:true,icon:L.divIcon({className:'mine-pin',html:'<div>&#9935;</div>',iconSize:[26,26],iconAnchor:[13,13]})});
-    pin.bindTooltip(h(site.name)+' &middot; click to explore the mine footprint',{className:'eco-tooltip',direction:'top',offset:[0,-14]});
-    pin.on('click',e=>{ L.DomEvent.stop(e); mineClick(site, e.originalEvent); });
-    pin.addTo(map); pins.push(pin);
+// Pins that would overlap on screen merge into one numbered cluster; clicking it zooms in until they split.
+// In mine mode the open site has no pin, the others stay so you can hop to a neighbour.
+const PIN_GAP=34;
+let pinLayer=null, pinById={}, hlId=null;
+function renderPins(){
+  if(!pinLayer) pinLayer=L.layerGroup().addTo(map);
+  pinLayer.clearLayers(); pinById={};
+  // a hovered pin removed by the redraw never gets its mouseout
+  document.querySelectorAll('#md-list .md-row.hl').forEach(el=>el.classList.remove('hl'));
+  const z=map.getZoom(), groups=[];
+  MINE_SITES.forEach(s=>{
+    if(M.on && s===SITE) return;
+    const p=map.project(s.center,z), g=groups.find(g=>g.p.distanceTo(p)<PIN_GAP);
+    if(g){ g.sites.push(s); g.p=g.p.multiplyBy(g.sites.length-1).add(p).divideBy(g.sites.length); }
+    else groups.push({p,sites:[s]});
   });
+  groups.forEach(g=>{
+    const n=g.sites.length, s=g.sites[0], one=n===1, sz=one?26:36;
+    const mk=L.marker(one?s.center:map.unproject(g.p,z),{keyboard:false,riseOnHover:true,icon:L.divIcon({
+      className:'mine-pin'+(one?'':' mine-cluster')+(M.on?' mine-pin-other':''),
+      html:one?'<div>&#9935;</div>':'<div><span>&#9935;</span><b>'+n+'</b></div>',iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]})});
+    if(one){
+      mk.bindTooltip('<b>'+h(s.name)+'</b><br><span class="pin-sub">'+h(s.location)+' &middot; click to explore</span>',{className:'eco-tooltip',direction:'top',offset:[0,-14]});
+      mk.on('click',e=>{ L.DomEvent.stop(e); mineClick(s,e.originalEvent); });
+    } else {
+      const names=g.sites.map(x=>x.name).sort((a,b)=>a.localeCompare(b));
+      mk.bindTooltip('<b>'+n+' mine sites</b><br>'+names.slice(0,6).map(h).join('<br>')+(n>6?'<br>and '+(n-6)+' more':'')+
+        '<br><span class="pin-sub">click to zoom in</span>',{className:'eco-tooltip',direction:'top',offset:[0,-18]});
+      mk.on('click',e=>{ L.DomEvent.stop(e);
+        map.fitBounds(L.latLngBounds(g.sites.map(x=>x.center)),{padding:[70,70],maxZoom:Math.max(z+2,12),animate:true,duration:0.6}); });
+    }
+    mk.on('mouseover',()=>dirRowHighlight(g.sites,true)).on('mouseout',()=>dirRowHighlight(g.sites,false));
+    pinLayer.addLayer(mk);
+    g.sites.forEach(x=>{ pinById[x.id]=mk; });
+  });
+  if(hlId) highlightPin(hlId,true);
 }
-function removePin(){ pins.forEach(p=>map.removeLayer(p)); pins=[]; }
+function highlightPin(id,on){
+  hlId=on?id:null;
+  Object.values(pinById).forEach(mk=>{ const el=mk.getElement(); if(el) el.classList.remove('hl'); mk.setZIndexOffset(0); });
+  const mk=on&&pinById[id], el=mk&&mk.getElement();
+  if(el){ el.classList.add('hl'); mk.setZIndexOffset(1000); }
+}
+
+// ---------- mine site directory ----------
+// Reached from the single Mine Exploration button, the "Mine sites" breadcrumb or "All mine sites".
+// Sites are grouped by the last part of their location (state / province) and can be filtered.
+let dirOn=false, dirQ='';
+function locParts(s){ return (s.location||'').split(',').map(x=>x.trim()).filter(Boolean); }
+function regionOf(s){ const p=locParts(s); return p.length?p[p.length-1]:'Other'; }
+function placeOf(s){ return locParts(s).slice(0,-1).join(', '); }
+function siteL3Names(s){ return ((s.zones[0]||{}).l3||[]).map(x=>{ const i=INFO.l3[x.code]; return i?i.name:x.code; }); }
+function siteText(s){ return [s.name,s.operator,s.location,...siteL3Names(s)].join(' ').toLowerCase(); }
+function renderDirectory(){
+  const list=$('md-list'), n=MINE_SITES.length;
+  $('md-count').textContent=fmt(n);
+  $('md-q').style.display=n>5?'':'none';
+  const rows=MINE_SITES.filter(s=>!dirQ||siteText(s).includes(dirQ))
+    .sort((a,b)=>regionOf(a).localeCompare(regionOf(b))||a.name.localeCompare(b.name));
+  if(!rows.length){ list.innerHTML='<div class="mp-empty">No mine sites match.</div>'; return; }
+  let html='', last=null;
+  rows.forEach(s=>{
+    const r=regionOf(s), fp=s.zones[0]||{};
+    if(r!==last){ last=r; html+='<div class="md-group">'+h(r)+'<span>'+rows.filter(x=>regionOf(x)===r).length+'</span></div>'; }
+    html+='<div class="md-row" role="button" tabindex="0" data-id="'+h(s.id)+'"><span class="md-ic">&#9935;</span>'+
+      '<span class="md-names"><span class="md-name">'+h(s.name)+'</span><span class="md-sub">'+h([placeOf(s),s.operator].filter(Boolean).join(' · '))+'</span></span>'+
+      (fp.areaKm2?'<span class="md-area" title="Footprint area">'+fmt(fp.areaKm2)+' km²</span>':'')+'</div>';
+  });
+  list.innerHTML=html;
+}
+function dirRowHighlight(sites,on){
+  if(!dirOn) return;
+  sites.forEach(s=>{ const el=$('md-list').querySelector('.md-row[data-id="'+CSS.escape(s.id)+'"]'); if(el) el.classList.toggle('hl',on); });
+}
+function renderDirInfo(){
+  const n=MINE_SITES.length, regions=new Set(MINE_SITES.map(regionOf)), eco=new Set();
+  let area=0;
+  MINE_SITES.forEach(s=>{ const fp=s.zones[0]||{}; area+=fp.areaKm2||0; (fp.l3||[]).forEach(x=>eco.add(x.code)); });
+  $('mx-title').textContent=fmt(n)+' mine site'+(n===1?'':'s');
+  $('mx-desc').textContent='Each site opens with its footprint, 5 km and 10 km analysis buffers, the species recorded there on GBIF '+
+    'and the species whose ecoregion range includes it. Pick a site from the list or click its pin; pins that crowd each other '+
+    'merge into a numbered cluster until you zoom in.';
+  const row=(k,v)=>'<div class="meta-row"><span class="meta-label">'+k+'</span><span class="meta-value">'+v+'</span></div>';
+  $('mx-meta').innerHTML=row('States / provinces',fmt(regions.size))+row('Level 3 ecoregions',fmt(eco.size))+
+    row('Footprints combined',fmt(Math.round(area*10)/10)+' km²');
+}
+function openDirectory(){
+  if(M.on) exitMine();
+  if(dirOn) return;
+  clearSpecies();
+  const inp=$('sp-search'); if(inp){ inp.value=''; $('sp-clear').classList.add('hidden'); $('sp-suggest').classList.add('hidden'); }
+  clearSelectedStyle(); clearCurrentGroup(); clearGrey();
+  if(!map.hasLayer(l1FeatureGroup)) l1FeatureGroup.addTo(map);
+  state.mode='mines'; state.activeL1=null; state.activeL2=null;
+  dirOn=true; document.body.classList.add('mines-on');
+  renderDirectory(); renderDirInfo(); showInfoBlock('info-mines'); updateBreadcrumb();
+  $('md-list').scrollTop=0;
+  const b=L.latLngBounds(MINE_SITES.map(s=>s.center));
+  if(MINE_SITES.length===1){ map.invalidateSize({pan:false}); map.setView(MINE_SITES[0].center,6,{animate:true}); }
+  else { map.invalidateSize({pan:false}); map.fitBounds(b,{padding:[80,80],maxZoom:7,animate:true,duration:0.6}); }
+}
+function closeDirectory(){
+  if(!dirOn) return;
+  dirOn=false; state.mode='l1';
+  document.body.classList.remove('mines-on');
+  highlightPin(null,false);
+  showInfoBlock(null);
+  document.querySelector('.info-default').style.display='flex';
+}
 
 // ---------- sidebar panel ----------
 function renderZoneSeg(){
@@ -1352,7 +1505,7 @@ function renderFoot(){
 
 // ---------- bottom info panel ----------
 function showInfoBlock(which){
-  ['info-mine','info-mine-sp'].forEach(id=>$(id).classList.toggle('visible',id===which));
+  ['info-mines','info-mine','info-mine-sp'].forEach(id=>$(id).classList.toggle('visible',id===which));
 }
 function zoneSummary(){
   const st=gbifStats(), out=ZONES.map(()=>({sp:0,rec:0}));
@@ -1441,6 +1594,7 @@ function enterMine(siteId){
   const site=(typeof siteId==='string' && SITE_BY_ID[siteId]) || SITE;
   if(M.on && site===SITE) return;
   if(M.on) exitMine();
+  closeDirectory();
   if(site!==SITE){
     if(planLayer){ if(map.hasLayer(planLayer)) map.removeLayer(planLayer); planLayer=null; }
     loadSite(site); M.data=SNAP; M.zone=ZONES[0].id; M.selected=null; ecoCache={};
@@ -1454,7 +1608,7 @@ function enterMine(siteId){
   M.on=true; M.selected=null;
   document.body.classList.add('mine-on');
   map.getPane('minePts').style.pointerEvents='';
-  removePin();
+  renderPins();
   setBasemap(M.basemap);
   addZones(); syncPlan(); buildControl();
   $('mp-name').textContent=SITE.name;
@@ -1463,9 +1617,11 @@ function enterMine(siteId){
   $('mp-iucn').checked=M.iucnOnly; $('mp-precise').checked=M.precise;
   renderZoneSeg(); refreshAll(); updateBreadcrumb();
   waitForEco();
+  map.invalidateSize({pan:false});
   const b=zoneLayers[M.zone].getBounds(); if(b.isValid()) map.fitBounds(b,{padding:[36,36],animate:true,duration:0.8});
 }
 function exitMine(){
+  if(dirOn) closeDirectory();
   if(!M.on) return;
   M.on=false; state.mode='l1';
   map.closePopup();
@@ -1483,11 +1639,14 @@ function exitMine(){
   document.getElementById('info-content').classList.remove('visible');
   document.getElementById('info-species').classList.remove('visible');
   document.querySelector('.info-default').style.display='flex';
-  addPin();
+  renderPins();
 }
 function mineBreadcrumb(){
   const bc=$('breadcrumb'); bc.classList.remove('hidden'); bc.innerHTML='';
-  bc.appendChild(crumb('All Regions',()=>{ exitMine(); showLevel1(); },false));
+  bc.appendChild(crumb('All Regions',()=>showLevel1(),false));
+  bc.appendChild(sep());
+  if(dirOn){ bc.appendChild(crumb('Mine sites',null,true)); return; }
+  bc.appendChild(crumb('Mine sites',()=>openDirectory(),false));
   bc.appendChild(sep());
   bc.appendChild(crumb(SITE.name,()=>clearSelection(),false));
   bc.appendChild(sep());
@@ -1566,16 +1725,22 @@ function exportRecords(){
 
 // ---------- wire up ----------
 function wire(){
-  // [wiki] one launch button per site: the markup's #mine-launch is used for the first site and cloned for the rest
-  const tmpl=$('mine-launch'); let last=tmpl;
-  MINE_SITES.forEach((site,i)=>{
-    const b=i===0?tmpl:tmpl.cloneNode(true);
-    if(i>0){ b.removeAttribute('id'); b.querySelector('.ml-sub').removeAttribute('id'); last.after(b); last=b; }
-    b.classList.add('mine-launch'); b.dataset.site=site.id;
-    b.querySelector('.ml-sub').textContent=site.name+' · footprint & buffers';
-    b.addEventListener('click',e=>mineClick(site,e));
-  });
-  $('mp-back').addEventListener('click',()=>{ exitMine(); showLevel1(); });
+  // one launch button for all sites: it opens the directory
+  const n=MINE_SITES.length;
+  $('ml-sub').textContent=fmt(n)+' site'+(n===1?'':'s')+' · footprints, buffers & species';
+  $('mine-launch').addEventListener('click',openDirectory);
+  $('md-back').addEventListener('click',()=>showLevel1());
+  $('mp-back').addEventListener('click',openDirectory);
+  const onDirQ=debounce(()=>{ dirQ=$('md-q').value.trim().toLowerCase(); renderDirectory(); },120);
+  $('md-q').addEventListener('input',onDirQ);
+  $('md-q').addEventListener('keydown',e=>{ if(e.key==='Escape'){ $('md-q').value=''; onDirQ(); } });
+  const rowSite=e=>{ const r=e.target.closest('.md-row'); return r?SITE_BY_ID[r.dataset.id]:null; };
+  $('md-list').addEventListener('click',e=>{ const s=rowSite(e); if(s) mineClick(s,e); });
+  // [wiki] middle click: page in a new tab
+  $('md-list').addEventListener('auxclick',e=>{ const s=rowSite(e); if(s && e.button===1 && window.PanEcoWiki){ e.preventDefault(); mineClick(s,e); } });
+  $('md-list').addEventListener('keydown',e=>{ if(e.key!=='Enter'&&e.key!==' ') return; const s=rowSite(e); if(s){ e.preventDefault(); mineClick(s,e); } });
+  $('md-list').addEventListener('mouseover',e=>{ const s=rowSite(e); if(s) highlightPin(s.id,true); });
+  $('md-list').addEventListener('mouseleave',()=>highlightPin(null,false));
   $('mp-tabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||b.dataset.src===M.src) return; M.src=b.dataset.src; M.sort=SORTS[M.src][0][0]; renderList(); renderSummary(); $('mp-list').scrollTop=0; });
   const onQ=debounce(()=>{ M.q=$('mp-q').value.trim().toLowerCase(); renderList(); renderPoints(); },140);
   $('mp-q').addEventListener('input',onQ);
@@ -1605,7 +1770,8 @@ try{
   map.eachLayer(l=>{ if(l instanceof L.TileLayer) darkBase.push(l); });
   initPanes();
   wire();
-  addPin();
+  renderPins();
+  map.on('zoomend',renderPins);
 }catch(err){
   console.error('Mine exploration failed to initialise',err);
   document.querySelectorAll('#mine-launch, .mine-launch').forEach(b=>{ b.style.display='none'; });
